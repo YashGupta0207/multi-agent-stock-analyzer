@@ -4,11 +4,6 @@
 
 StockSense AI orchestrates four specialised AI agents that collaborate sequentially to research, analyse, and forecast Indian stock movements — delivering a structured investment report through a polished web interface.
 
-![Status](https://img.shields.io/badge/status-active-brightgreen)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![CrewAI](https://img.shields.io/badge/CrewAI-multi--agent-7c3aed)
-![License](https://img.shields.io/badge/license-MIT-lightgrey)
-
 ---
 
 ## 🧠 How It Works
@@ -17,7 +12,126 @@ Four agents pass enriched context to one another in sequence, each building on t
 
 | Step | Agent | Role | Tooling |
 |------|-------|------|---------|
-| 1 | **News Reporter** | Gathers the latest news and sentiment for the stock | Web search (Serper) across Business Standard, Economic Times, Moneycontrol, LiveMint |
-| 2 | **Stock Reporter** | Pulls live financial metrics | Yahoo Finance (`yfinance`) — price, P/E, EPS, market cap, 52-week range |
+| 1 | **News Reporter** | Gathers the latest news and sentiment for the stock | Web search across Business Standard, Economic Times, Moneycontrol, LiveMint |
+| 2 | **Stock Reporter** | Pulls live financial metrics | Yahoo Finance data — price, P/E, EPS, market cap, 52-week range |
 | 3 | **Stock Analyst** | Synthesises news + financials into trend insights | LLM reasoning over prior agent outputs |
 | 4 | **Stock Predictor** | Issues a buy / sell / hold call with price targets | Final structured report, all context combined |
+
+```
+News Reporter ──▶ Stock Reporter ──▶ Stock Analyst ──▶ Stock Predictor ──▶ Final Report
+```
+
+The pipeline is orchestrated with CrewAI's sequential process, and runs on free OpenRouter models with automatic fallback if a model is rate-limited or deprecated — the app queries OpenRouter's live model catalog at runtime and self-selects a working model instead of relying on a single hardcoded slug.
+
+---
+
+## ✨ Features
+
+- 🤖 4-agent CrewAI pipeline with task-level context chaining
+- 🔄 Self-healing model selection — automatically detects and switches between live free OpenRouter models
+- ♻️ Retry & backoff logic at both the LLM call level and the full-pipeline level for resilient runs on rate-limited free tiers
+- 🎨 Polished, animated dark-themed UI with live progress tracking per agent
+- 📊 Markdown-rendered reports with copy/download support
+- 📜 Job history — revisit previous analyses without re-running the pipeline
+- 🛡️ Idempotent, in-memory job tracking via Flask (no DB required for local use)
+
+---
+
+## 🛠️ Tech Stack
+
+- **Orchestration:** CrewAI (multi-agent framework)
+- **LLM Access:** OpenRouter (free-tier models, auto-selected at runtime)
+- **Backend:** Flask (Python)
+- **Market Data:** yfinance
+- **Web Search:** Serper
+- **Frontend:** Vanilla HTML/CSS/JS, Chart.js, Marked.js
+- **Package Management:** uv
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Python 3.10–3.13
+- uv installed
+- Free API keys from OpenRouter and Serper
+
+### Installation
+
+```bash
+# Clone the repo
+git clone https://github.com/YashGupta0207/multi-agent-stock-analyzer.git
+cd multi-agent-stock-analyzer
+
+# Install dependencies
+uv sync
+
+# Set up environment variables
+cp .env.example .env
+# then edit .env and paste in your real API keys
+```
+
+### Running locally
+
+**Web app (recommended):**
+```bash
+uv run python app.py
+```
+Then open http://127.0.0.1:5050 in your browser.
+
+**CLI mode:**
+```bash
+uv run python src/stockanalysis/main.py
+```
+You'll be prompted to enter a stock symbol (e.g. RELIANCE.NS, TCS.NS, INFY.NS).
+
+---
+
+## 📁 Project Structure
+
+```
+multi-agent-stock-analyzer/
+├── app.py                          # Flask web server & job orchestration
+├── src/
+│   └── stockanalysis/
+│       ├── crew.py                 # CrewAI agent/task definitions + model selection
+│       ├── main.py                 # CLI entry point
+│       ├── config/
+│       │   ├── agents.yaml         # Agent roles, goals, backstories
+│       │   └── tasks.yaml          # Task definitions
+│       └── tools/
+│           └── custom_tool.py      # Web search & stock data tools
+├── static/
+│   ├── css/style.css               # Frontend styling
+│   └── js/main.js                  # Frontend logic & polling
+├── templates/
+│   └── index.html                  # Single-page UI
+├── .env.example                    # Required environment variables (template)
+├── pyproject.toml                  # Project dependencies
+└── README.md
+```
+
+---
+
+## ⚙️ Configuration Notes
+
+- **Model selection is dynamic.** crew.py queries OpenRouter's live model list on startup and picks the first available model from a preferred list of free models, falling back gracefully if none are live. This avoids hardcoding a model slug that might be deprecated or rate-limited.
+- **Retries are layered.** Each LLM call retries up to 5 times on transient errors (e.g. HTTP 429), each agent retries up to 2 times, and the Flask job runner retries the entire pipeline up to 2 more times — balancing resilience against free-tier instability without excessive latency.
+
+---
+
+## ⚠️ Disclaimer
+
+This tool is built for educational and demonstration purposes as part of an AI/agentic engineering portfolio. It is not financial advice. Stock predictions are generated by LLMs based on publicly available news and data, and should not be the sole basis for any investment decision.
+
+---
+
+## 📄 License
+
+MIT — feel free to fork, learn from, or build on this project.
+
+---
+
+## 🙋 About
+
+Built as part of a hands-on journey into AI/agentic engineering — exploring multi-agent orchestration, LLM tool use, and shipping deployable full-stack AI products.
