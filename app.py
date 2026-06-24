@@ -132,4 +132,6 @@ def list_jobs():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5050, use_reloader=False)
+    # Render (and most hosts) inject PORT via env var; fall back to 5050 for local dev
+    port = int(os.environ.get("PORT", 5050))
+    app.run(host="0.0.0.0", port=port, debug=False, use_reloader=False)

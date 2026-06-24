@@ -8,7 +8,11 @@ dependencies = [
     "crewai[tools]>=1.14.6",
     "crewai-tools>=1.14.6",
     "yfinance>=0.2.0",
-    "python-dotenv>=1.0.0"
+    "python-dotenv>=1.0.0",
+    "flask>=3.0.0",
+    "gunicorn>=22.0.0",
+    "markdown>=3.6",
+    "requests>=2.31.0"
 ]
 
 [project.scripts]
