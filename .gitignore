@@ -1,0 +1,44 @@
+# ── Secrets — NEVER commit these ──────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.Python
+build/
+dist/
+
+# ── Virtual environments ───────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── uv ──────────────────────────────────────────────────────────────────────
+# (uv.lock SHOULD be committed for reproducible installs — not ignored)
+
+# ── CrewAI generated output ─────────────────────────────────────────────────
+final_stock_report.md
+*.crewai-trace
+
+# ── IDE / editor ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+
+# ── OS junk ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Flask ──────────────────────────────────────────────────────────────────────
+instance/
+.flask_session/

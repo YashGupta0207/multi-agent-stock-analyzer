@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockSense AI — Intelligent Stock Analysis</title>
+  <meta name="description" content="AI-powered stock analysis using CrewAI multi-agent system. Get real-time news, financial data, deep analysis, and price predictions." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Marked.js for markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Floating orbs (decorative) ──────────────────────────────────────── -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <!-- ── Nav ─────────────────────────────────────────────────────────────── -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="logo" aria-label="StockSense AI Home">
+        <span class="logo-icon">📈</span>
+        <span class="logo-text">StockSense <span class="logo-accent">AI</span></span>
+      </a>
+      <div class="nav-badge">
+        <span class="badge-dot"></span>
+        <span>Powered by CrewAI</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────────────────────── -->
+  <header class="hero" role="banner">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="pulse-dot"></span>
+        Multi-Agent AI Analysis
+      </div>
+      <h1 class="hero-title">
+        Intelligent Stock<br />
+        <span class="gradient-text">Analysis &amp; Prediction</span>
+      </h1>
+      <p class="hero-sub">
+        Four specialised AI agents — News Reporter, Stock Reporter, Stock Analyst, and Stock Predictor — collaborate in real-time to deliver deep insights on any Indian stock.
+      </p>
+
+      <!-- ── Search form ──────────────────────────────────────────────────── -->
+      <form id="analyzeForm" class="search-form" aria-label="Stock analysis form" novalidate>
+        <div class="input-group">
+          <span class="input-icon" aria-hidden="true">🔍</span>
+          <input
+            type="text"
+            id="stockInput"
+            class="stock-input"
+            placeholder="Enter stock symbol… e.g. RELIANCE.NS, TCS.NS"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Stock symbol"
+            required
+          />
+          <button type="submit" id="analyzeBtn" class="analyze-btn" aria-label="Analyse stock">
+            <span class="btn-text">Analyse</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+        <div id="formError" class="form-error" role="alert" aria-live="polite"></div>
+        <!-- Quick picks -->
+        <div class="quick-picks" aria-label="Quick stock picks">
+          <span class="qp-label">Popular:</span>
+          <button type="button" class="qp-chip" data-symbol="RELIANCE.NS">Reliance</button>
+          <button type="button" class="qp-chip" data-symbol="TCS.NS">TCS</button>
+          <button type="button" class="qp-chip" data-symbol="INFY.NS">Infosys</button>
+          <button type="button" class="qp-chip" data-symbol="HDFCBANK.NS">HDFC Bank</button>
+          <button type="button" class="qp-chip" data-symbol="WIPRO.NS">Wipro</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Floating stats strip -->
+    <div class="stats-strip" aria-label="Platform statistics">
+      <div class="stat-item">
+        <span class="stat-num">4</span>
+        <span class="stat-label">AI Agents</span>
+      </div>
+      <div class="stat-div" aria-hidden="true"></div>
+      <div class="stat-item">
+        <span class="stat-num">360°</span>
+        <span class="stat-label">Analysis</span>
+      </div>
+      <div class="stat-div" aria-hidden="true"></div>
+      <div class="stat-item">
+        <span class="stat-num">Live</span>
+        <span class="stat-label">Market Data</span>
+      </div>
+      <div class="stat-div" aria-hidden="true"></div>
+      <div class="stat-item">
+        <span class="stat-num">AI</span>
+        <span class="stat-label">Predictions</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── How it works ─────────────────────────────────────────────────────── -->
+  <section class="agents-section" aria-labelledby="agents-heading">
+    <div class="section-inner">
+      <div class="section-tag">Under the Hood</div>
+      <h2 id="agents-heading" class="section-title">Meet the AI Crew</h2>
+      <p class="section-sub">Four specialised agents work sequentially, each passing enriched context to the next.</p>
+
+      <div class="agents-grid">
+        <div class="agent-card" style="--delay: 0s">
+          <div class="agent-icon">📰</div>
+          <div class="agent-step">Step 1</div>
+          <h3 class="agent-name">News Reporter</h3>
+          <p class="agent-desc">Scours Business Standard, Economic Times, Moneycontrol, and LiveMint for the latest news and sentiment signals.</p>
+          <div class="agent-tag">SerperDev Web Search</div>
+        </div>
+
+        <div class="agent-connector" aria-hidden="true">→</div>
+
+        <div class="agent-card" style="--delay: 0.1s">
+          <div class="agent-icon">📊</div>
+          <div class="agent-step">Step 2</div>
+          <h3 class="agent-name">Stock Reporter</h3>
+          <p class="agent-desc">Fetches live financial metrics — price, P/E ratio, EPS, market cap, 52-week range and more via Yahoo Finance.</p>
+          <div class="agent-tag">yfinance Data Feed</div>
+        </div>
+
+        <div class="agent-connector" aria-hidden="true">→</div>
+
+        <div class="agent-card" style="--delay: 0.2s">
+          <div class="agent-icon">🔬</div>
+          <div class="agent-step">Step 3</div>
+          <h3 class="agent-name">Stock Analyst</h3>
+          <p class="agent-desc">Synthesises news and market data to identify trends, patterns, and investment-grade insights for stakeholders.</p>
+          <div class="agent-tag">AI Reasoning Engine</div>
+        </div>
+
+        <div class="agent-connector" aria-hidden="true">→</div>
+
+        <div class="agent-card" style="--delay: 0.3s">
+          <div class="agent-icon">🎯</div>
+          <div class="agent-step">Step 4</div>
+          <h3 class="agent-name">Stock Predictor</h3>
+          <p class="agent-desc">Delivers buy / sell / hold recommendations with precise price targets backed by all prior agent outputs.</p>
+          <div class="agent-tag">Final Report</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Progress / Loading ───────────────────────────────────────────────── -->
+  <section id="progressSection" class="progress-section hidden" aria-live="polite" aria-label="Analysis progress">
+    <div class="section-inner">
+      <div class="progress-card">
+        <div class="progress-header">
+          <div class="progress-spinner" aria-hidden="true">
+            <div class="spinner-ring"></div>
+            <div class="spinner-icon">🤖</div>
+          </div>
+          <div>
+            <h2 id="progressTitle" class="progress-title">Analysing <span id="progressSymbol" class="highlight-text"></span>…</h2>
+            <p id="progressSub" class="progress-sub">Your AI crew is hard at work. This usually takes 1–3 minutes.</p>
+          </div>
+        </div>
+
+        <!-- Agent steps -->
+        <div class="agent-steps" id="agentSteps">
+          <div class="step-item" id="step1" data-step="1">
+            <div class="step-icon-wrap">
+              <span class="step-icon">📰</span>
+            </div>
+            <div class="step-content">
+              <span class="step-name">News Reporter</span>
+              <span class="step-status" id="status1">Waiting…</span>
+            </div>
+            <div class="step-bar"><div class="step-fill" id="fill1"></div></div>
+          </div>
+
+          <div class="step-item" id="step2" data-step="2">
+            <div class="step-icon-wrap">
+              <span class="step-icon">📊</span>
+            </div>
+            <div class="step-content">
+              <span class="step-name">Stock Reporter</span>
+              <span class="step-status" id="status2">Waiting…</span>
+            </div>
+            <div class="step-bar"><div class="step-fill" id="fill2"></div></div>
+          </div>
+
+          <div class="step-item" id="step3" data-step="3">
+            <div class="step-icon-wrap">
+              <span class="step-icon">🔬</span>
+            </div>
+            <div class="step-content">
+              <span class="step-name">Stock Analyst</span>
+              <span class="step-status" id="status3">Waiting…</span>
+            </div>
+            <div class="step-bar"><div class="step-fill" id="fill3"></div></div>
+          </div>
+
+          <div class="step-item" id="step4" data-step="4">
+            <div class="step-icon-wrap">
+              <span class="step-icon">🎯</span>
+            </div>
+            <div class="step-content">
+              <span class="step-name">Stock Predictor</span>
+              <span class="step-status" id="status4">Waiting…</span>
+            </div>
+            <div class="step-bar"><div class="step-fill" id="fill4"></div></div>
+          </div>
+        </div>
+
+        <div class="progress-footer">
+          <div class="progress-timer">
+            <span class="timer-icon">⏱</span>
+            Elapsed: <span id="elapsedTimer" class="timer-val">0s</span>
+          </div>
+          <button id="cancelBtn" class="cancel-btn" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Results ──────────────────────────────────────────────────────────── -->
+  <section id="resultsSection" class="results-section hidden" aria-label="Analysis results">
+    <div class="section-inner">
+
+      <!-- Result header -->
+      <div class="result-header">
+        <div>
+          <div class="section-tag">Analysis Complete</div>
+          <h2 id="resultTitle" class="section-title">
+            Stock Report: <span id="resultSymbol" class="gradient-text"></span>
+          </h2>
+          <p id="resultMeta" class="section-sub"></p>
+        </div>
+        <div class="result-actions">
+          <button id="copyBtn" class="action-btn" type="button" aria-label="Copy report">
+            <span>📋</span> Copy
+          </button>
+          <button id="downloadBtn" class="action-btn" type="button" aria-label="Download report">
+            <span>⬇</span> Download
+          </button>
+          <button id="newAnalysisBtn" class="action-btn action-btn-primary" type="button" aria-label="New analysis">
+            <span>🔄</span> New Analysis
+          </button>
+        </div>
+      </div>
+
+      <!-- Report body -->
+      <div class="report-wrapper">
+        <div id="reportContent" class="report-content" role="article"></div>
+      </div>
+
+      <!-- Previous jobs -->
+      <div class="prev-jobs-section" id="prevJobsSection">
+        <h3 class="prev-jobs-title">Previous Analyses</h3>
+        <div id="prevJobsList" class="prev-jobs-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Error ────────────────────────────────────────────────────────────── -->
+  <section id="errorSection" class="error-section hidden" aria-live="assertive" aria-label="Error message">
+    <div class="section-inner">
+      <div class="error-card">
+        <div class="error-icon" aria-hidden="true">⚠️</div>
+        <h2 class="error-title">Analysis Failed</h2>
+        <p id="errorMessage" class="error-message"></p>
+        <button id="retryBtn" class="analyze-btn" type="button">Try Again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────────────────────────────────── -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span>📈</span>
+        <span>StockSense AI</span>
+      </div>
+      <p class="footer-copy">© <span id="footerYear"></span> StockSense AI. Multi-agent intelligence for every trade.</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
