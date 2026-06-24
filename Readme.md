@@ -4,6 +4,10 @@
 
 StockSense AI orchestrates four specialised AI agents that collaborate sequentially to research, analyse, and forecast Indian stock movements — delivering a structured investment report through a polished web interface.
 
+**Live demo:** https://multi-agent-stock-analyzer-eqjd.onrender.com/
+
+*(Hosted on Render's free tier — the app may take 30–60 seconds to wake up if it's been idle.)*
+
 ---
 
 ## 🧠 How It Works
